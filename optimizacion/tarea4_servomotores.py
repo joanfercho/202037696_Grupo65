@@ -25,5 +25,6 @@ if __name__ == "__main__":
     resultado_original = procesar_coordenadas_servo()
     resultado_optimizado = procesar_coordenadas_servo_optimizado()
 
-    print(f"¿Resultados iguales?: {resultado_original == resultado_optimizado}")
+    iguales = resultado_original == resultado_optimizado
+    print(f"¿Resultados iguales?: {iguales}")
     print(f"Ángulos procesados: {len(resultado_optimizado)}")
