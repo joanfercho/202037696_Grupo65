@@ -21,6 +21,7 @@ def procesar_coordenadas_servo():
 
     return angulos_enteros
 
+
 # Commented out IPython magic to ensure Python compatibility.
 # %%timeit
 # procesar_coordenadas_servo()
@@ -31,6 +32,7 @@ ANGULOS_EJE_ROBOT = [45.5, 90.2, 12.3, 179.9] * 4000
 def procesar_coordenadas_servo_optimizado():
     """Convierte directamente los ángulos decimales a enteros."""
     return [int(angulo) for angulo in ANGULOS_EJE_ROBOT]
+
 
 # Commented out IPython magic to ensure Python compatibility.
 # %%timeit
