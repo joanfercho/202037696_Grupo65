@@ -42,7 +42,8 @@ Calidad.
 - **optimizacion/tarea4_servomotores.py**: procesamiento de coordenadas de
   servomotores para brazos robóticos. La versión optimizada pasó de 6,6 ms a
   412 µs (16,02 veces más rápida) con los mismos resultados.
-- **main.py**: menú principal que integra todos los módulos.
+- **main.py**: menú principal por fases (Fase 2, Fase 3 y Fase 4), con
+  subopciones generadas a partir de los ejercicios registrados en cada fase.
 
 ## Requisitos
 
@@ -56,6 +57,10 @@ Desde la raíz del repositorio:
 ```
 python main.py
 ```
+
+Para agregar un ejercicio al menú, regístralo en `EJERCICIOS_POR_FASE`
+en `main.py`, dentro de la fase correspondiente. El menú mostrará
+automáticamente una subopción por cada ejercicio registrado.
 
 ## Estándar de código
 

@@ -7,13 +7,54 @@ from optimizacion.tarea4_servomotores import (
 )
 
 
+def procesar_servomotores():
+    """Procesa los ángulos y muestra cuántos se procesaron."""
+    angulos = procesar_coordenadas_servo_optimizado()
+    print(f"Ángulos procesados: {len(angulos)}")
+
+
+EJERCICIOS_POR_FASE = {
+    "2": [
+        ("Simular autoclave (MAX31855)", simular_autoclave),
+    ],
+    "3": [
+        ("Consultar registros del BME680", consultar_registro),
+    ],
+    "4": [
+        (
+            "Procesar ángulos de servomotores",
+            procesar_servomotores,
+        ),
+    ],
+}
+
+
 def mostrar_menu():
-    """Muestra las opciones disponibles del sistema."""
+    """Muestra las fases disponibles del sistema."""
     print("\n=== Sistema integrado ===")
-    print("1. Simular autoclave (MAX31855)")
-    print("2. Consultar registros del BME680")
-    print("3. Procesar ángulos de servomotores")
+    for numero, fase in enumerate(EJERCICIOS_POR_FASE, start=1):
+        print(f"{numero}. Fase {fase}")
     print("0. Salir")
+
+
+def ejecutar_fase(fase):
+    """Muestra y ejecuta los ejercicios registrados para una fase."""
+    ejercicios = EJERCICIOS_POR_FASE[fase]
+
+    while True:
+        print(f"\n=== Fase {fase} ===")
+        for numero, (nombre, _) in enumerate(ejercicios, start=1):
+            print(f"{numero}. {nombre}")
+        print("0. Volver")
+
+        opcion = input("Seleccione un ejercicio: ").strip()
+        if opcion == "0":
+            return
+
+        if opcion.isdigit() and 1 <= int(opcion) <= len(ejercicios):
+            ejercicios[int(opcion) - 1][1]()
+        else:
+            print("Opción no válida.")
 
 
 def ejecutar_sistema():
@@ -24,13 +65,9 @@ def ejecutar_sistema():
         mostrar_menu()
         opcion = input("Seleccione una opción: ").strip()
 
-        if opcion == "1":
-            simular_autoclave()
-        elif opcion == "2":
-            consultar_registro()
-        elif opcion == "3":
-            angulos = procesar_coordenadas_servo_optimizado()
-            print(f"Ángulos procesados: {len(angulos)}")
+        fases = list(EJERCICIOS_POR_FASE)
+        if opcion.isdigit() and 1 <= int(opcion) <= len(fases):
+            ejecutar_fase(fases[int(opcion) - 1])
         elif opcion != "0":
             print("Opción no válida.")
 
