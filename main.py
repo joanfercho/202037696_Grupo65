@@ -5,6 +5,9 @@ from diccionarios.tarea3_bme680 import consultar_registro
 from optimizacion.tarea4_servomotores import (
     procesar_coordenadas_servo_optimizado,
 )
+from control.tarea2_bombeo_hidroelectrico import ejecutar_simulacion
+from diccionarios.tarea3_tuf2000m import ejecutar_consulta_tuf
+from optimizacion.tarea4_sobrecorriente import consultar_lectura_corriente
 
 
 def procesar_servomotores():
@@ -16,14 +19,20 @@ def procesar_servomotores():
 EJERCICIOS_POR_FASE = {
     "2": [
         ("Simular autoclave (MAX31855)", simular_autoclave),
+        ("Simular bombeo hidroeléctrico (nivel)", ejecutar_simulacion),
     ],
     "3": [
         ("Consultar registros del BME680", consultar_registro),
+        ("Consultar registros Modbus del TUF-2000M", ejecutar_consulta_tuf),
     ],
     "4": [
         (
             "Procesar ángulos de servomotores",
             procesar_servomotores,
+        ),
+        (
+            "Evaluar lectura de sobrecorriente",
+            consultar_lectura_corriente,
         ),
     ],
 }

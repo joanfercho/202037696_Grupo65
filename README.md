@@ -9,12 +9,13 @@ y normalizado bajo el estándar PEP 8.
 
 | Integrante | Rol | Módulo aportado |
 |------------|-----|-----------------|
-| Joan Fernando Prieto Lebro | [Rol asignado] | Tarea 2, 3 y 4 |
-| [Nombre] | [Rol asignado] | [Módulo] |
-| [Nombre] | [Rol asignado] | [Módulo] |
+| Joan Fernando Prieto Lebro | Líder de Integración | Tarea 2, 3 y 4 |
+| Javier Orlando Santanilla Moncada | Auditor PEP 8 y Redactor Técnico | Tarea 2, 3 y 4 |
+| [Nombre] | Revisor de Calidad | [Módulo] |
 
 Roles: Líder de Integración, Auditor PEP 8, Redactor Técnico y Revisor de
-Calidad.
+Calidad. El grupo tiene tres integrantes activos, por lo que un integrante
+asume dos roles.
 
 ## Estructura del proyecto
 
@@ -23,11 +24,20 @@ Calidad.
 ├── README.md
 ├── main.py
 ├── control/
-│   └── tarea2_autoclave.py
+│   ├── tarea2_autoclave.py
+│   └── tarea2_bombeo_hidroelectrico.py
 ├── diccionarios/
-│   └── tarea3_bme680.py
-└── optimizacion/
-    └── tarea4_servomotores.py
+│   ├── tarea3_bme680.py
+│   └── tarea3_tuf2000m.py
+├── optimizacion/
+│   ├── tarea4_servomotores.py
+│   └── tarea4_sobrecorriente.py
+├── pruebas/
+│   ├── test_main.py
+│   └── test_modulos_santanilla.py
+└── docs/
+    ├── convenciones_pep8.md
+    └── auditoria_pep8.md
 ```
 
 ## Descripción de los módulos
@@ -42,6 +52,17 @@ Calidad.
 - **optimizacion/tarea4_servomotores.py**: procesamiento de coordenadas de
   servomotores para brazos robóticos. La versión optimizada pasó de 6,6 ms a
   412 µs (16,02 veces más rápida) con los mismos resultados.
+- **control/tarea2_bombeo_hidroelectrico.py**: lazo de control del nivel
+  de un tanque de bombeo con sensor ultrasónico. Enciende la bomba bajo
+  15 %, la apaga sobre 85 % y detiene el lazo ante una lectura de 0 % o
+  100 % (falla del sensor), con un máximo de 30 ciclos.
+- **diccionarios/tarea3_tuf2000m.py**: mapa de registros Modbus del
+  medidor ultrasónico TUF-2000M en un diccionario anidado, consulta con
+  `.get()` y máximo de cinco consultas con resumen de exitosas y
+  fallidas.
+- **optimizacion/tarea4_sobrecorriente.py**: alertas de sobrecorriente
+  (umbral 25 A). La búsqueda lineal O(N) se reemplazó por un conjunto
+  construido una sola vez, con consultas O(1) en promedio.
 - **main.py**: menú principal por fases (Fase 2, Fase 3 y Fase 4), con
   subopciones generadas a partir de los ejercicios registrados en cada fase.
 
@@ -74,9 +95,13 @@ Todo el código sigue PEP 8:
 Se puede verificar con:
 
 ```
-pip install flake8
-flake8 .
+pip install -r requirements-dev.txt
+python -m flake8
+python -m pytest
 ```
+
+Las reglas del grupo están en `docs/convenciones_pep8.md` y el
+resultado de la auditoría en `docs/auditoria_pep8.md`.
 
 ## Control de versiones
 
