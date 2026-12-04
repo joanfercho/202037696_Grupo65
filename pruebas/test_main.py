@@ -20,3 +20,14 @@ def test_fase_muestra_subopciones_registradas(monkeypatch, capsys):
     assert "1. Primer ejercicio" in salida
     assert "2. Segundo ejercicio" in salida
     assert ejecutado == ["segundo"]
+
+
+def test_menu_ejecuta_destiladora_y_consulta_mpu6050(monkeypatch, capsys):
+    respuestas = iter(["1", "3", "0", "2", "3", "salir", "0", "0"])
+    monkeypatch.setattr("builtins.input", lambda _: next(respuestas))
+
+    ejecutar_sistema()
+
+    salida = capsys.readouterr().out
+    assert "Zona óptima de destilación" in salida
+    assert "CONSULTA SEGURA DE REGISTROS - SENSOR MPU6050" in salida

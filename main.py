@@ -1,7 +1,14 @@
 """Sistema integrado de control para planta industrial."""
 
 from control.tarea2_autoclave import simular_autoclave
+from control.tarea2_destiladora_bioetanol import (
+    simular_destiladora_bioetanol,
+)
 from diccionarios.tarea3_bme680 import consultar_registro
+from diccionarios.tarea3_MPU6050 import (
+    consultar_registro_mpu,
+    registro_mpu,
+)
 from optimizacion.tarea4_servomotores import (
     procesar_coordenadas_servo_optimizado,
 )
@@ -20,21 +27,19 @@ EJERCICIOS_POR_FASE = {
     "2": [
         ("Simular autoclave (MAX31855)", simular_autoclave),
         ("Simular bombeo hidroeléctrico (nivel)", ejecutar_simulacion),
+        (
+            "Simular destiladora de bioetanol (caudal)",
+            simular_destiladora_bioetanol,
+        ),
     ],
     "3": [
         ("Consultar registros del BME680", consultar_registro),
         ("Consultar registros Modbus del TUF-2000M", ejecutar_consulta_tuf),
-    ],
-    "4": [
         (
-            "Procesar ángulos de servomotores",
-            procesar_servomotores,
+            "Consultar registros del sensor MPU6050",
+            lambda: consultar_registro_mpu(registro_mpu),
         ),
-        (
-            "Evaluar lectura de sobrecorriente",
-            consultar_lectura_corriente,
-        ),
-    ],
+    ]
 }
 
 

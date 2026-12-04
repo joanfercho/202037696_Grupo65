@@ -26,10 +26,12 @@ asume dos roles.
 ├── main.py
 ├── control/
 │   ├── tarea2_autoclave.py
-│   └── tarea2_bombeo_hidroelectrico.py
+│   ├── tarea2_bombeo_hidroelectrico.py
+│   └── tarea2_destiladora_bioetanol.py
 ├── diccionarios/
 │   ├── tarea3_bme680.py
-│   └── tarea3_tuf2000m.py
+│   ├── tarea3_tuf2000m.py
+│   └── tarea3_MPU6050.py
 ├── optimizacion/
 │   ├── tarea4_servomotores.py
 │   └── tarea4_sobrecorriente.py
@@ -57,14 +59,20 @@ asume dos roles.
   de un tanque de bombeo con sensor ultrasónico. Enciende la bomba bajo
   15 %, la apaga sobre 85 % y detiene el lazo ante una lectura de 0 % o
   100 % (falla del sensor), con un máximo de 30 ciclos.
+- **control/tarea2_destiladora_bioetanol.py**: simulación del control de
+  caudal de una destiladora de bioetanol, con validación de turbulencia y
+  ajustes de válvulas según el caudal.
 - **diccionarios/tarea3_tuf2000m.py**: mapa de registros Modbus del
   medidor ultrasónico TUF-2000M en un diccionario anidado, consulta con
   `.get()` y máximo de cinco consultas con resumen de exitosas y
   fallidas.
+- **diccionarios/tarea3_MPU6050.py**: consulta segura del diccionario de
+  registros del sensor MPU6050, con búsqueda por dirección o nombre de
+  registro y máximo de cinco intentos fallidos.
 - **optimizacion/tarea4_sobrecorriente.py**: alertas de sobrecorriente
   (umbral 25 A). La búsqueda lineal O(N) se reemplazó por un conjunto
   construido una sola vez, con consultas O(1) en promedio.
-- **main.py**: menú principal por fases (Fase 2, Fase 3 y Fase 4), con
+- **main.py**: menú principal por fases (Fase 2 y Fase 3), con
   subopciones generadas a partir de los ejercicios registrados en cada fase.
 
 ## Requisitos
