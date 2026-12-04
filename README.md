@@ -11,7 +11,7 @@ y normalizado bajo el estándar PEP 8.
 |------------|-----|-----------------|
 | Joan Fernando Prieto Lebro | Líder de Integración | Tarea 2, 3 y 4 |
 | Javier Orlando Santanilla Moncada | Auditor PEP 8 y Redactor Técnico | Tarea 2, 3 y 4 |
-| [Nombre] | Revisor de Calidad | [Módulo] |
+| [jhonatan david nova ariza] | Revisor de Calidad | [tarea 2,3 y 4] |
 
 Roles: Líder de Integración, Auditor PEP 8, Redactor Técnico y Revisor de
 Calidad. El grupo tiene tres integrantes activos, por lo que un integrante
