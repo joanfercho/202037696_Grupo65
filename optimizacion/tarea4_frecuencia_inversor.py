@@ -3,6 +3,8 @@
 FRECUENCIA_MIN_HZ = 59.5
 FRECUENCIA_MAX_HZ = 60.5
 
+HISTORIAL_FRECUENCIA_HZ = [60.1, 59.9, 60.0, 59.6, 60.4] * 800
+
 
 def validar_frecuencia_red(frecuencias_nodo: list[float]) -> bool:
     """Verifica si todas las muestras de frecuencia (Hz) son seguras."""
@@ -17,18 +19,25 @@ def validar_frecuencia_red(frecuencias_nodo: list[float]) -> bool:
     return estado_valido
 
 
-historial_freq = [60.1, 59.9, 60.0, 59.6, 60.4] * 800
+def ejecutar_pruebas_frecuencia():
+    """Prueba los límites físicos (59.5 a 60.5 Hz) y el historial."""
+    print(
+        "Prueba nominal (59.5 a 60.5 Hz):",
+        validar_frecuencia_red([59.5, 60.0, 60.5]),
+    )
+    print(
+        "Prueba con desfase (59.2 Hz):",
+        validar_frecuencia_red([60.0, 59.2, 60.1]),
+    )
+    print(
+        "Prueba con desfase (60.8 Hz):",
+        validar_frecuencia_red([60.0, 60.8, 59.9]),
+    )
+    print(
+        f"Historial de {len(HISTORIAL_FRECUENCIA_HZ)} muestras:",
+        validar_frecuencia_red(HISTORIAL_FRECUENCIA_HZ),
+    )
 
-# Prueba funcional de límites físicos (59.5 Hz a 60.5 Hz) y desfase
-print(
-    "Prueba nominal (59.5 a 60.5 Hz):",
-    validar_frecuencia_red([59.5, 60.0, 60.5]),
-)
-print(
-    "Prueba con desfase (59.2 Hz):",
-    validar_frecuencia_red([60.0, 59.2, 60.1]),
-)
-print(
-    "Prueba con desfase (60.8 Hz):",
-    validar_frecuencia_red([60.0, 60.8, 59.9]),
-)
+
+if __name__ == "__main__":
+    ejecutar_pruebas_frecuencia()
