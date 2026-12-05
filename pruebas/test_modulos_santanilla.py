@@ -74,7 +74,7 @@ def test_menu_registra_los_ejercicios_de_santanilla():
                for nombre, _ in ejercicios]
     assert "Simular bombeo hidroeléctrico (nivel)" in nombres
     assert "Consultar registros Modbus del TUF-2000M" in nombres
-    assert "Evaluar lectura de sobrecorriente" in nombres
+    assert "4" not in EJERCICIOS_POR_FASE
 
 
 if __name__ == "__main__":

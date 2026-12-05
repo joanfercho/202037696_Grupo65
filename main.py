@@ -9,18 +9,10 @@ from diccionarios.tarea3_MPU6050 import (
     consultar_registro_mpu,
     registro_mpu,
 )
-from optimizacion.tarea4_servomotores import (
-    procesar_coordenadas_servo_optimizado,
-)
 from control.tarea2_bombeo_hidroelectrico import ejecutar_simulacion
 from diccionarios.tarea3_tuf2000m import ejecutar_consulta_tuf
-from optimizacion.tarea4_sobrecorriente import consultar_lectura_corriente
-
-
-def procesar_servomotores():
-    """Procesa los ángulos y muestra cuántos se procesaron."""
-    angulos = procesar_coordenadas_servo_optimizado()
-    print(f"Ángulos procesados: {len(angulos)}")
+from control.tarea2_control_iteraciones import simular_control_baterias
+from diccionarios.tarea3_SDM630 import ejecutar_consulta_sdm
 
 
 EJERCICIOS_POR_FASE = {
@@ -31,6 +23,10 @@ EJERCICIOS_POR_FASE = {
             "Simular destiladora de bioetanol (caudal)",
             simular_destiladora_bioetanol,
         ),
+        (
+            "Simular control de iteraciones (baterías)",
+            simular_control_baterias,
+        ),
     ],
     "3": [
         ("Consultar registros del BME680", consultar_registro),
@@ -39,7 +35,11 @@ EJERCICIOS_POR_FASE = {
             "Consultar registros del sensor MPU6050",
             lambda: consultar_registro_mpu(registro_mpu),
         ),
-    ]
+        (
+            "Consultar registros del medidor SDM630",
+            ejecutar_consulta_sdm,
+        ),
+    ],
 }
 
 

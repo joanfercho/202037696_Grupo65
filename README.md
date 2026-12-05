@@ -27,10 +27,12 @@ asume dos roles.
 ├── control/
 │   ├── tarea2_autoclave.py
 │   ├── tarea2_bombeo_hidroelectrico.py
+│   ├── tarea2_control_iteraciones.py
 │   └── tarea2_destiladora_bioetanol.py
 ├── diccionarios/
 │   ├── tarea3_bme680.py
 │   ├── tarea3_tuf2000m.py
+│   ├── tarea3_SDM630.py
 │   └── tarea3_MPU6050.py
 ├── optimizacion/
 │   ├── tarea4_servomotores.py
