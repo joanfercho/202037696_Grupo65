@@ -1,3 +1,12 @@
+"""Tarea 3: Mapa de registros del sensor MPU6050 (I2C).
+
+Cada dirección hexadecimal es una clave del diccionario anidado y sus
+parámetros son subclaves. La consulta usa .get() y admite también el
+nombre del registro.
+"""
+
+MAX_INTENTOS = 5
+
 registro_mpu = {
     "0x3B": {
         "register_name": "ACCEL_XOUT_H",
@@ -18,7 +27,7 @@ registro_mpu = {
 
 
 def consultar_registro_mpu(diccionario):
-    max_intentos = 5
+    """Busca registros por dirección o nombre con intentos acotados."""
     intentos = 0
 
     print("=" * 60)
@@ -27,7 +36,7 @@ def consultar_registro_mpu(diccionario):
     print("Registros disponibles: 0x3B, 0x3D, 0x6B")
     print("Escriba 'salir' para terminar.\n")
 
-    while intentos < max_intentos:
+    while intentos < MAX_INTENTOS:
         clave = input(
             "Ingrese dirección hexadecimal o nombre de registro: "
         ).strip()
@@ -39,7 +48,7 @@ def consultar_registro_mpu(diccionario):
         # Acceso seguro con .get()
         registro = diccionario.get(clave)
 
-        # Búsqueda secundaria por nombre si no se ingresó la dirección Hex
+        # Búsqueda secundaria por nombre si no se dio la dirección hex
         if registro is None:
             for k, v in diccionario.items():
                 nombre_reg = v.get("register_name", "").lower()
@@ -52,7 +61,7 @@ def consultar_registro_mpu(diccionario):
         if registro is None:
             intentos += 1
             print(f"\n[ERROR CONTROLADO] Registro '{clave}' no encontrado.")
-            print(f"Intentos restantes: {max_intentos - intentos}\n")
+            print(f"Intentos restantes: {MAX_INTENTOS - intentos}\n")
             continue
 
         # Consulta exitosa mostrando las sub-claves obligatorias
@@ -71,7 +80,7 @@ def consultar_registro_mpu(diccionario):
 
         intentos = 0  # Reiniciar contador tras éxito
 
-    if intentos >= max_intentos:
+    if intentos >= MAX_INTENTOS:
         print(
             "\n[PROTECCIÓN] Límite de intentos alcanzado. "
             "Programa terminado para evitar desbordamiento."
