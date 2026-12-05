@@ -58,3 +58,50 @@ el autor de cada módulo:
    `pruebas/prueba_integracion.py` están vacíos.
 5. El `.gitignore` original listaba tres archivos `.pyc` concretos; se
    cambió por patrones generales (`__pycache__/`, `*.py[cod]`).
+
+## Segunda auditoría (commit `1f5b34c`, 5 de diciembre de 2026)
+
+Después de integrar los módulos de Jhonatan David Nova Ariza y de Diego
+Tibaduiza, `flake8` reportó 5 faltas:
+
+| Archivo | Línea | Código | Falta |
+|---|---|---|---|
+| `control/tarea2_destiladora_bioetanol.py` | 3 | W505 | docstring de 75 caracteres |
+| `control/tarea2_destiladora_bioetanol.py` | 8 | W505 | docstring de 75 caracteres |
+| `diccionarios/tarea3_MPU6050.py` | 42 | W505 | comentario de 74 caracteres |
+| `optimizacion/unit 4.py` | 34 | W292 | sin salto de línea final |
+| `pruebas/tarea1_operadores_logicos.py` | 8 | E305 | 1 línea en blanco tras función |
+
+### Correcciones
+
+1. W505: docstrings y comentarios reescritos a 72 caracteres o menos,
+   sin perder ninguna condición de operación.
+2. W292 y E305: salto de línea final y dos líneas en blanco después de
+   cada función.
+3. `unit 4.py` se renombró a `tarea4_frecuencia_inversor.py`: el
+   nombre anterior tenía un espacio, no seguía la convención
+   `tareaN_<sistema>.py` y no se podía importar.
+4. Las llamadas de prueba de `tarea4_frecuencia_inversor.py` y de
+   `tarea1_operadores_logicos.py` quedaron bajo
+   `if __name__ == "__main__"`, para que no se ejecuten al importar.
+5. Umbrales como constantes en mayúsculas (`CAUDAL_TURBULENCIA`,
+   `CAUDAL_MINIMO_OPTIMO`, `CAUDAL_MAXIMO_OPTIMO`, `MAX_INTENTOS`) y
+   docstring en cada módulo y función revisados.
+6. Finales de línea normalizados de CRLF a LF en los archivos subidos
+   por la web.
+
+### Resultado
+
+`flake8` vuelve a 0 faltas y las 16 pruebas pasan (6 nuevas en
+`pruebas/test_modulos_integrados.py`). Ninguna corrección cambia la
+lógica de control ni el menú por fases definido por el Líder.
+
+### Observaciones para los autores
+
+1. `control/tarea2_control_iteraciones.py` usa 30, 27.5 y 21 como
+   números sueltos y siempre imprime "Simulación finalizada
+   correctamente", aun cuando se abre el fusible.
+2. `diccionarios/tarea3_SDM630.py` guarda `max_intentos` como variable
+   local; conviene una constante `MAX_INTENTOS` como en el MPU6050.
+3. Los alias `ejecutar_control_iteraciones`, `simular_control_iteraciones`
+   y `consultar_registro_sdm` no se usan en el repositorio.
