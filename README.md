@@ -10,13 +10,12 @@ y normalizado bajo el estándar PEP 8.
 | Integrante | Rol | Módulo aportado |
 |------------|-----|-----------------|
 | Joan Fernando Prieto Lebro | Líder de Integración | Tarea 2, 3 y 4 |
-| Javier Orlando Santanilla Moncada | Auditor PEP 8 y Redactor Técnico | Tarea 2, 3 y 4 |
-| Jhonatan David Nova Ariza | Revisor de Calidad | [tarea 2,3 y 4] |
-| [] | Revisor de Calidad | [tarea 2,3 y 4] |
+| Javier Orlando Santanilla Moncada | Auditor PEP 8 | Tarea 2, 3 y 4 |
+| Jhonatan David Nova Ariza | Redactor Técnico | Tarea 2, 3 y 4 |
+| Diego Tibaduiza | Revisor de Calidad | Tarea 1, 2 y 3 |
 
 Roles: Líder de Integración, Auditor PEP 8, Redactor Técnico y Revisor de
-Calidad. El grupo tiene tres integrantes activos, por lo que un integrante
-asume dos roles.
+Calidad, uno por integrante.
 
 ## Estructura del proyecto
 
@@ -36,9 +35,12 @@ asume dos roles.
 │   └── tarea3_MPU6050.py
 ├── optimizacion/
 │   ├── tarea4_servomotores.py
-│   └── tarea4_sobrecorriente.py
+│   ├── tarea4_sobrecorriente.py
+│   └── tarea4_frecuencia_inversor.py
 ├── pruebas/
+│   ├── tarea1_operadores_logicos.py
 │   ├── test_main.py
+│   ├── test_modulos_integrados.py
 │   └── test_modulos_santanilla.py
 └── docs/
     ├── convenciones_pep8.md
@@ -74,6 +76,18 @@ asume dos roles.
 - **optimizacion/tarea4_sobrecorriente.py**: alertas de sobrecorriente
   (umbral 25 A). La búsqueda lineal O(N) se reemplazó por un conjunto
   construido una sola vez, con consultas O(1) en promedio.
+- **control/tarea2_control_iteraciones.py**: control de voltaje de un
+  banco de baterías con límite de iteraciones: abre el fusible sobre
+  30 V, activa el disipador desde 27.5 V, mantiene la flotación desde
+  21 V y desconecta la carga por debajo.
+- **diccionarios/tarea3_SDM630.py**: mapa de registros del medidor
+  Eastron SDM630 (voltaje, corriente y frecuencia), con consulta por
+  dirección o nombre mediante `.get()` y máximo de cinco intentos.
+- **optimizacion/tarea4_frecuencia_inversor.py**: validación de la
+  frecuencia de red (59.5 a 60.5 Hz) para inversores solares, con
+  pruebas de límites, desfase y un historial de 4000 muestras.
+- **pruebas/tarea1_operadores_logicos.py**: caso 5 de la Tarea 1,
+  validación de seguridad con operadores lógicos.
 - **main.py**: menú principal por fases (Fase 2 y Fase 3), con
   subopciones generadas a partir de los ejercicios registrados en cada fase.
 
